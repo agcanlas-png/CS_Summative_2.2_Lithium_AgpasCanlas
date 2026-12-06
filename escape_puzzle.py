@@ -1,4 +1,5 @@
 
+
 from abc import ABC, abstractmethod
 
 
@@ -36,3 +37,4 @@ class EscapePuzzle(ABC):
     @abstractmethod
     def check_answer(self, user_answer):
         pass
+

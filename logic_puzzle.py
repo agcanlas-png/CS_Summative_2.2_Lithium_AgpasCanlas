@@ -33,3 +33,4 @@ class LogicPuzzle(EscapePuzzle):
         except ValueError:
             self.record_attempt()
             return False
+
