@@ -8,15 +8,14 @@ class CipherPuzzle(EscapePuzzle):
         super().__init__("Cipher Terminal", "PISAY")
 
     def display_puzzle(self):
-        print("\n===== CIPHER TERMINAL =====")
-        print("Decode the encrypted message:")
-        print("Encrypted Message: QJTBZ")
-
-        print("\nHint: Move each letter")
-        print("one position backward in the alphabet.")
-        print("Example: B becomes A.")
-
-        print("\nEnter your decoded message.")
+        print(f"Cipher Puzzle")
+        print(f"Decode the encrypted message:")
+        print(f"QJTBZ")
+        print(f"")
+        print(f"Hint: Move each letter one position backward in the alphabet.")
+        print(f"For example, C becomes B and B becomes A.")
+        print(f"You have 3 attempts to solve this puzzle.")
+        print(f"Enter your decoded message.")
 
     def check_answer(self, user_answer):
 
@@ -30,4 +29,5 @@ class CipherPuzzle(EscapePuzzle):
             return True
         else:
             self.record_attempt()
+            print(f"Attempts remaining: {self.get_remaining_attempts()}")
             return False
