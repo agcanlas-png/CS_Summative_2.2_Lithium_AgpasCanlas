@@ -10,9 +10,13 @@ class CipherPuzzle(EscapePuzzle):
     def display_puzzle(self):
         print("\n===== CIPHER TERMINAL =====")
         print("Decode the encrypted message:")
-        print("QJTBZ")
-        print("Hint: Move each letter one position")
-        print("backward in the alphabet.")
+        print("Encrypted Message: QJTBZ")
+
+        print("\nHint: Move each letter")
+        print("one position backward in the alphabet.")
+        print("Example: B becomes A.")
+
+        print("\nEnter your decoded message.")
 
     def check_answer(self, user_answer):
 
@@ -24,7 +28,6 @@ class CipherPuzzle(EscapePuzzle):
         if self.is_correct(user_answer):
             self.mark_solved()
             return True
-
         else:
             self.record_attempt()
             return False
