@@ -1,4 +1,3 @@
-
 from escape_puzzle import EscapePuzzle
 
 
@@ -8,13 +7,29 @@ class CodeVault(EscapePuzzle):
         super().__init__("Final Security Lock", "5152")
 
     def display_puzzle(self):
-        print("\n===== FINAL SECURITY LOCK =====")
-        print("\nCombine the following clues:")
-        print("1. Number of letters in the decoded")
-        print("   message from Puzzle 1.")
-        print("2. Original security code from Puzzle 2.")
-        print("3. Number of puzzles before this vault.")
-        print("\nEnter the final four-digit code.")
+        print("\n" + "=" * 45)
+        print("          FINAL SECURITY VAULT")
+        print("=" * 45)
+
+        print("\nThe laboratory's final security system")
+        print("requires a four-digit access code.")
+
+        print("\nYou must combine the clues from")
+        print("the previous two puzzles.")
+
+        print("\nCLUE 1:")
+        print("How many letters are in PISAY?")
+
+        print("\nCLUE 2:")
+        print("What was the answer to the Logic Console?")
+
+        print("\nCLUE 3:")
+        print("How many puzzles came before this vault?")
+
+        print("\nCombine your answers in the same order.")
+        print("Enter the four-digit access code.")
+
+        print("=" * 45)
 
     def check_answer(self, user_answer):
 
@@ -23,11 +38,25 @@ class CodeVault(EscapePuzzle):
 
         user_answer = user_answer.strip()
 
-        if len(user_answer) == 4 and user_answer.isdigit():
+        # Validate the input
+        if not user_answer.isdigit():
+            print("ERROR: Numbers only!")
+            self.record_attempt()
+            return False
 
-            if self.is_correct(user_answer):
-                self.mark_solved()
-                return True
+        if len(user_answer) != 4:
+            print("ERROR: Enter exactly four digits!")
+            self.record_attempt()
+            return False
 
-        self.record_attempt()
-        return False
+        # Check the answer
+        if self.is_correct(user_answer):
+            self.mark_solved()
+            return True
+
+        else:
+            self.record_attempt()
+            return False
+
+
+        
