@@ -1,1 +1,1 @@
-This is an intentional test change
+This file demonstrates GitHub file recovery
